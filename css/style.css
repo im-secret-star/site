@@ -40,48 +40,19 @@ html {
   font-size: 16px;
   line-height: 1.6;
   background-color: var(--bg);
-  /* wallpaper + dark scrim for readability; webp first, jpg fallback */
-  background-image:
-    linear-gradient(rgba(24, 24, 37, 0.55), rgba(24, 24, 37, 0.75)),
-    -webkit-image-set(
-      url("../media/wallpaper.jpg") 1x,
-      url("../media/wallpaper.webp") 1x
-    );
-  background-image:
-    linear-gradient(rgba(24, 24, 37, 0.55), rgba(24, 24, 37, 0.75)),
-    image-set(
-      url("../media/wallpaper.webp") 1x,
-      url("../media/wallpaper.jpg") 1x
-    );
+  background-image: image-set(
+    url("../media/wallpaper.webp") 1x,
+    url("../media/wallpaper.jpg") 1x
+  );
   background-position: center;
   background-size: cover;
   background-attachment: fixed;
   background-repeat: no-repeat;
 }
 
-#bg-shader {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 0;
-  display: block;
-  pointer-events: none;
-  /* keep the animated noise, but let the wallpaper show through */
-  opacity: 0.35;
-}
-
 body {
   font-family: 'Orbitron', monospace;
-  background: transparent;
   padding: 2rem 1rem;
-}
-
-header,
-main,
-footer {
-  position: relative;
-  z-index: 1;
 }
 
 header {
@@ -95,11 +66,12 @@ nav {
 
 nav a {
   font-weight: 500;
+  color: var(--text-secondary);
   transition: color 0.2s;
 }
 
 nav a:hover {
-  color: var(--accent-hover);
+  color: var(--text);
 }
 
 main {
@@ -184,11 +156,7 @@ a:hover {
   margin-bottom: 2rem;
 }
 
-.me p:not(.tagline),
-.interests p,
-.opinions p,
-.contact p,
-.buttons p {
+.me p:not(.tagline) {
   color: var(--text-secondary);
 }
 
@@ -279,7 +247,7 @@ a:hover {
   color: var(--accent-hover);
 }
 
-/* --- tufo: footer / freaky mode easter egg --- */
+/* --- footer --- */
 
 footer {
   text-align: end;
@@ -287,30 +255,6 @@ footer {
   opacity: 50%;
   max-width: 800px;
   margin: 2rem auto 0;
-}
-
-.freaky-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  cursor: pointer;
-}
-
-/* WARNING: freaky mode */
-:root:has(#freaky:checked)::after {
-  content: "";
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  background: url("data:image/svg+xml;charset=utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22600px%22%20height%3D%22200px%22%20%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%3ClinearGradient%20id%3D%22lgrad%22%20x1%3D%2285%25%22%20y1%3D%220%25%22%20x2%3D%2215%25%22%20y2%3D%22100%25%22%20%3E%0A%0A%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20style%3D%22stop-color%3Argb(154%2C65%2C40)%3Bstop-opacity%3A1.00%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%2250%25%22%20style%3D%22stop-color%3Argb(116%2C36%2C94)%3Bstop-opacity%3A1.00%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20style%3D%22stop-color%3Argb(59%2C56%2C132)%3Bstop-opacity%3A1.00%22%20%2F%3E%0A%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%3C%2Fdefs%3E%0A%20%20%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22url(%23lgrad)%22%2F%3E%0A%3C%2Fsvg%3E%0A");
-  background-repeat: no-repeat;
-  background-attachment: fixed;
-  background-size: 100% 100%;
-  opacity: 0.6;
-  pointer-events: none;
-  z-index: 2;
 }
 
 /* --- marc3d: project cards --- */
@@ -484,17 +428,9 @@ footer {
 
   /* smaller wallpaper for phones (45 KB instead of 163 KB) */
   html {
-    background-image:
-      linear-gradient(rgba(24, 24, 37, 0.55), rgba(24, 24, 37, 0.75)),
-      -webkit-image-set(
-        url("../media/wallpaper.jpg") 1x,
-        url("../media/wallpaper-mobile.webp") 1x
-      );
-    background-image:
-      linear-gradient(rgba(24, 24, 37, 0.55), rgba(24, 24, 37, 0.75)),
-      image-set(
-        url("../media/wallpaper-mobile.webp") 1x,
-        url("../media/wallpaper.jpg") 1x
-      );
+    background-image: image-set(
+      url("../media/wallpaper-mobile.webp") 1x,
+      url("../media/wallpaper.jpg") 1x
+    );
   }
 }
