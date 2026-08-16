@@ -1,0 +1,6 @@
+this site is the personal site of Secret Star.
+
+it is a static personal site with a dark retro-futuristic theme, an animated
+shader background, and a bunch of 88x31 buttons. nothing else here.
+
+the server is tiny: 1GB ddr5 ram, 10gb nvme, 1 thread. please don't hammer it.

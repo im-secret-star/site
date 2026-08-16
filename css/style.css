@@ -1,0 +1,500 @@
+/* self-hosted Orbitron (Google Fonts is blocked from some regions and was
+   hanging page loads) - fonts/orbitron-{400,500}.ttf */
+@font-face {
+  font-family: 'Orbitron';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/orbitron-400.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Orbitron';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('../fonts/orbitron-500.ttf') format('truetype');
+}
+
+/* palette: Catppuccin Mocha (marc3d) + Rosé Pine pink accent (tufo) */
+:root {
+  --bg: #181825;
+  --element: #11111b;
+  --text: #cdd6f4;
+  --text-secondary: #bac2de;
+  --line: #6c7086;
+  --accent: #89b4fa;
+  --accent-deep: #1e3a8a;
+  --accent-hover: #60a5fa;
+  --pink: #eb6f92;
+  --green: #34d399;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.6;
+  background-color: var(--bg);
+  /* wallpaper + dark scrim for readability; webp first, jpg fallback */
+  background-image:
+    linear-gradient(rgba(24, 24, 37, 0.55), rgba(24, 24, 37, 0.75)),
+    -webkit-image-set(
+      url("../media/wallpaper.jpg") 1x,
+      url("../media/wallpaper.webp") 1x
+    );
+  background-image:
+    linear-gradient(rgba(24, 24, 37, 0.55), rgba(24, 24, 37, 0.75)),
+    image-set(
+      url("../media/wallpaper.webp") 1x,
+      url("../media/wallpaper.jpg") 1x
+    );
+  background-position: center;
+  background-size: cover;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+}
+
+#bg-shader {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  display: block;
+  pointer-events: none;
+  /* keep the animated noise, but let the wallpaper show through */
+  opacity: 0.35;
+}
+
+body {
+  font-family: 'Orbitron', monospace;
+  background: transparent;
+  padding: 2rem 1rem;
+}
+
+header,
+main,
+footer {
+  position: relative;
+  z-index: 1;
+}
+
+header {
+  margin-bottom: 3rem;
+}
+
+nav {
+  display: flex;
+  gap: 2rem;
+}
+
+nav a {
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+nav a:hover {
+  color: var(--accent-hover);
+}
+
+main {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+h1 {
+  font-size: 3rem;
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+}
+
+h2 {
+  font-size: 2rem;
+  font-weight: 400;
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+}
+
+p {
+  margin-bottom: 1rem;
+  font-size: 1rem;
+}
+
+code {
+  background: var(--element);
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  font-family: 'Orbitron', monospace;
+  font-size: 0.9em;
+  border: 1px solid var(--accent-deep);
+}
+
+ul {
+  list-style: none;
+  margin-bottom: 3rem;
+}
+
+li {
+  padding: 0.5rem 0;
+  font-size: 1.5rem;
+}
+
+li strong {
+  font-weight: 500;
+}
+
+a {
+  color: var(--accent-deep);
+  text-decoration: none;
+  transition: opacity 0.2s;
+}
+
+a:hover {
+  opacity: 0.7;
+  text-decoration: underline;
+}
+
+/* --- title block + avatar --- */
+
+.title {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.avatar {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--accent-deep);
+  box-shadow: 0 0 12px rgba(96, 165, 250, 0.35);
+}
+
+/* --- tufo: homepage sections --- */
+
+.tagline {
+  color: var(--text-secondary);
+  margin-bottom: 2rem;
+}
+
+.me p:not(.tagline),
+.interests p,
+.opinions p,
+.contact p,
+.buttons p {
+  color: var(--text-secondary);
+}
+
+/* --- tufo: 88x31 button wall (marc3d hover fx) --- */
+
+.button-wall {
+  margin-top: 1rem;
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.button-wall a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s, opacity 0.2s;
+  padding: 0.5rem;
+  border-radius: 4px;
+}
+
+.button-wall img {
+  max-width: 88px;
+  height: auto;
+  display: block;
+  border-radius: 4px;
+  transition: filter 0.2s;
+}
+
+.button-wall a:hover {
+  transform: scale(1.05);
+  opacity: 0.85;
+}
+
+.button-wall a:hover img {
+  filter: brightness(1.1);
+}
+
+.button-wall hr {
+  flex-basis: 100%;
+  height: 0;
+  border: none;
+  border-top: 1px solid var(--line);
+  margin: 0.5rem 0;
+}
+
+/* --- system specs (neofetch style) --- */
+
+.neofetch {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 3rem;
+}
+
+.neofetch pre {
+  font-family: monospace;
+  font-size: 0.85rem;
+  line-height: 1.3;
+  color: var(--text-secondary);
+  background: rgba(17, 17, 27, 0.5);
+  border: 1px solid var(--accent-deep);
+  border-radius: 8px;
+  padding: 1rem;
+  margin: 0;
+}
+
+.spec-list {
+  list-style: none;
+  margin: 0;
+}
+
+.spec-list li {
+  font-size: 1.1rem;
+  padding: 0.3rem 0;
+}
+
+.spec-list strong {
+  color: var(--pink);
+}
+
+.spec-list a {
+  color: var(--pink);
+}
+
+.spec-list a:hover {
+  color: var(--accent-hover);
+}
+
+/* --- tufo: footer / freaky mode easter egg --- */
+
+footer {
+  text-align: end;
+  font-size: small;
+  opacity: 50%;
+  max-width: 800px;
+  margin: 2rem auto 0;
+}
+
+.freaky-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  cursor: pointer;
+}
+
+/* WARNING: freaky mode */
+:root:has(#freaky:checked)::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: url("data:image/svg+xml;charset=utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22600px%22%20height%3D%22200px%22%20%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%3ClinearGradient%20id%3D%22lgrad%22%20x1%3D%2285%25%22%20y1%3D%220%25%22%20x2%3D%2215%25%22%20y2%3D%22100%25%22%20%3E%0A%0A%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20style%3D%22stop-color%3Argb(154%2C65%2C40)%3Bstop-opacity%3A1.00%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%2250%25%22%20style%3D%22stop-color%3Argb(116%2C36%2C94)%3Bstop-opacity%3A1.00%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20style%3D%22stop-color%3Argb(59%2C56%2C132)%3Bstop-opacity%3A1.00%22%20%2F%3E%0A%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%3C%2Fdefs%3E%0A%20%20%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22url(%23lgrad)%22%2F%3E%0A%3C%2Fsvg%3E%0A");
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  background-size: 100% 100%;
+  opacity: 0.6;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* --- marc3d: project cards --- */
+
+.pg {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  margin-top: 2rem;
+  margin-bottom: 4rem;
+}
+
+.project-card {
+  background: rgba(24, 24, 37, 0.4);
+  border: 1px solid var(--accent-deep);
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  backdrop-filter: blur(8px);
+}
+
+.project-image-container {
+  position: relative;
+  width: 100%;
+  padding-top: 56.25%;
+  overflow: hidden;
+  border-bottom: 1px solid var(--accent-deep);
+}
+
+.project-image-container img,
+.project-placeholder {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* zero-byte image placeholder: diagonal stripes instead of a PNG */
+.project-placeholder {
+  background:
+    linear-gradient(135deg, rgba(137, 180, 250, 0.12), rgba(235, 111, 146, 0.08)),
+    repeating-linear-gradient(45deg, transparent 0 12px, rgba(108, 112, 134, 0.15) 12px 13px);
+}
+
+.project-info {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  flex-grow: 1;
+}
+
+.project-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.project-title {
+  font-size: 1.75rem;
+  font-weight: 500;
+  color: var(--accent-hover);
+  margin: 0;
+  transition: text-shadow 0.3s;
+}
+
+.project-card:hover .project-title {
+  text-shadow: 0 0 10px rgba(96, 165, 250, 0.4);
+}
+
+.project-status {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--green);
+  border: 1px solid var(--green);
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+  background: rgba(52, 211, 153, 0.1);
+}
+
+.project-description {
+  font-size: 1rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.tag {
+  font-size: 0.8rem;
+  background: rgba(30, 58, 138, 0.1);
+  color: var(--accent-hover);
+  padding: 0.2rem 0.6rem;
+  border-radius: 4px;
+  border: 1px solid rgba(96, 165, 250, 0.3);
+}
+
+.project-links {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.project-link-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 1.2rem;
+  font-family: 'Orbitron', monospace;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--accent-deep);
+  background: transparent;
+  border: 1px solid var(--accent-deep);
+  border-radius: 4px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.project-link-btn:hover {
+  background: rgba(96, 165, 250, 0.1);
+  color: var(--accent-hover);
+  border-color: var(--accent-hover);
+  opacity: 1;
+  text-decoration: none;
+}
+
+.project-link-btn.primary {
+  background: var(--accent-deep);
+  color: #000;
+}
+
+.project-link-btn.primary:hover {
+  background: var(--accent-hover);
+  color: #000;
+  border-color: var(--accent-hover);
+}
+
+.pg-more {
+  color: var(--text-secondary);
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+/* --- responsive (marc3d) --- */
+
+@media (max-width: 600px) {
+  body {
+    padding: 1rem;
+  }
+
+  h1 {
+    font-size: 1.75rem;
+  }
+
+  h2 {
+    font-size: 1.25rem;
+  }
+
+  /* smaller wallpaper for phones (45 KB instead of 163 KB) */
+  html {
+    background-image:
+      linear-gradient(rgba(24, 24, 37, 0.55), rgba(24, 24, 37, 0.75)),
+      -webkit-image-set(
+        url("../media/wallpaper.jpg") 1x,
+        url("../media/wallpaper-mobile.webp") 1x
+      );
+    background-image:
+      linear-gradient(rgba(24, 24, 37, 0.55), rgba(24, 24, 37, 0.75)),
+      image-set(
+        url("../media/wallpaper-mobile.webp") 1x,
+        url("../media/wallpaper.jpg") 1x
+      );
+  }
+}
